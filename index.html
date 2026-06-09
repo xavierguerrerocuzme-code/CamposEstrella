@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campo de Estrellas</title>
+<style>
+    body{
+        margin:0;
+        overflow:hidden;
+        background:black;
+    }
+    canvas{
+        display:block;
+    }
+</style>
+</head>
+<body>
+
+<canvas id="space"></canvas>
+
+<script>
+const canvas = document.getElementById("space");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const stars = [];
+const numStars = 800;
+
+for(let i=0; i<numStars; i++){
+    stars.push({
+        x: (Math.random() - 0.5) * canvas.width,
+        y: (Math.random() - 0.5) * canvas.height,
+        z: Math.random() * canvas.width
+    });
+}
+
+function animate(){
+    ctx.fillStyle = "black";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    for(let star of stars){
+
+        star.z -= 5;
+
+        if(star.z <= 0){
+            star.x = (Math.random() - 0.5) * canvas.width;
+            star.y = (Math.random() - 0.5) * canvas.height;
+            star.z = canvas.width;
+        }
+
+        const sx = (star.x / star.z) * canvas.width + canvas.width / 2;
+        const sy = (star.y / star.z) * canvas.width + canvas.height / 2;
+
+        const radius = (1 - star.z / canvas.width) * 4;
+
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = "white";
+        ctx.fill();
+    }
+
+    requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
